@@ -1,0 +1,25 @@
+module.exports = {
+  path: 'listings', table: 'listings', tag: 'Listings', singular: 'listing',
+  fields: {
+    property_id: { type: 'uuid', required: true },
+    agent_id: { type: 'uuid', nullable: true, description: 'Must be a user of your own branch' },
+    listing_type: { type: 'enum', values: ['rent', 'sale'], required: true },
+    price: { type: 'money', required: true, description: 'Monthly rent (rent) or sale price (sale), in rupees', example: 12500000 },
+    security_deposit: { type: 'money', nullable: true, example: 100000 },
+    status: { type: 'enum', values: ['active', 'closed'] },
+    listed_on: { type: 'date' },
+  },
+  filters: {
+    listing_type: { type: 'string', column: 'listing_type' },
+    status: { type: 'string', column: 'status' },
+    property_id: { type: 'uuid', column: 'property_id' },
+    agent_id: { type: 'uuid', column: 'agent_id' },
+    min_price: { type: 'money', column: 'price_paise', op: '>=' },
+    max_price: { type: 'money', column: 'price_paise', op: '<=' },
+    listed_from: { type: 'date', column: 'listed_on', op: '>=' },
+    listed_to: { type: 'date', column: 'listed_on', op: '<=' },
+  },
+  search: [],
+  sortable: ['created_at', 'price', 'listed_on', 'status'],
+  sortAlias: { price: 'price_paise' },
+};
